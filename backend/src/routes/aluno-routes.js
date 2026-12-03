@@ -21,6 +21,12 @@ router.get(
     AlunoController.listar
 );
 
+// Consulta um aluno pelo id
+router.get(
+    "/:id",
+    AlunoController.buscarPorId
+);
+
 // Rota de cadastro.
 
 // Esta rota apresentará:
@@ -29,6 +35,22 @@ router.get(
 router.post(
     "/",
     AlunoController.cadastrar
+);
+
+// PUT /api/alunos
+
+// atualiza todos os campos editaveis do aluno
+router.put(
+    "/:id",
+    AlunoController.atualizar
+);
+
+// DELETE /api/alunos/:id
+
+// Exclui um aluno.
+router.delete(
+    "/:id",
+    AlunoController.remover
 );
 
 // Exporta o Router para o app.js.

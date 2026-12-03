@@ -23,6 +23,35 @@ listar(req, res) {
         dados: alunos
     });
 },
+
+// Consulta um aluno pelo ID
+
+// GET /api/alunos/:id
+
+buscarPorId(req, res) {
+    // Recupera o ID enviado na URL
+    const id = req.params.id;
+
+    // Solicita a consulta ao model
+    const resultado =
+        AlunoModel.buscarPorId(id);
+
+    // Trata o aluno não encontrado
+    if (!resultado.sucesso) {
+        return res
+        .status(resultado.status)
+        .json({
+            sucesso: false,
+            mensagem: resultado.mensagem
+        });
+    }
+    // Envia o aluno encontrado
+    return res.status(200).json({
+        sucesso: true,
+        dados: resultado.aluno
+    });
+},
+
 // Cadastra um novo aluno
 
 // Endpoint:
@@ -38,19 +67,76 @@ cadastrar(req, res) {
         // Verifica se o model encontrou algum 
         // problema de validação
         if (!resultado.sucesso) {
-            return res.status(resultado.status).json ({
+            return res
+            .status(resultado.status)
+            .json({
                 sucesso: false,
                 mensagem: resultado.mensagem
             });
         }
-        // Se o cadastro foi realizado responde 
-        // com status 201.
+
         return res.status(201).json({
             sucesso: true,
             mensagem: "Aluno cadastrado com sucesso.",
             dados: resultado.aluno
         });
-    } 
+    },
+    
+    // Atualiza um aluno
+
+    // PUT /api/alunos/:id
+    atualizar(req, res) {
+        // O id vem da url
+        const id = req.params.id;
+
+        // Os novos dados vem do corpo JSON
+        const dados = req.body;
+
+        // Solicita a atualização do Model
+        const resultado =
+            AlunoModel.atualizar(id, dados);
+
+        if (!resultado.sucesso) {
+            return res
+                .status(resultado.status)
+                .json({
+                    sucesso: false,
+                    mensagem: resultado.mensagem
+                });
+        }
+        return res.status(200).json({
+            sucesso: true,
+            mensagem: "Aluno atualizado com sucesso.",
+            dados: resultado.aluno
+        });
+    },
+
+    // Exclui um aluno
+    
+    // DELETE /api/alunos/:id
+    remover(req, res) {
+        // Recupera ID informado na url
+        const id = req.params.id;
+
+        // Solicita exclusão ao model.
+        const resultado = 
+            AlunoModel.remover(id);
+
+        if(!resultado.sucesso) {
+            return res
+            .status(resultado.status)
+            .json({
+                sucesso: false,
+                mensagem: resultado.mensagem
+            });
+        }
+    
+        return res.status(200).json({
+            sucesso: true,
+            mensagem: "Aluno excluído com sucesso.",
+            dados: resultado.aluno
+        });
+    }
 };
 
 // Exporta o controller para que ele seja
