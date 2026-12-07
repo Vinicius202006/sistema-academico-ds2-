@@ -12,12 +12,12 @@ Turma: 5º Semestre - Sistemas para Internet
 ### É necessária a instalação do node.js para o funcionamento do backend
 1. Ao acessar o diretório do projeto
 2. Abrir o terminal e digitar `cd backend` para acessar o backend.
-3. Rodar o comando `npm install` para instalar as dependências do projeto e depois o comando `npm install express cors` para instalar o express e o middleware CORS.
+3. Digitar o comando `npm install express cors` para instalar as dependências do projeto.
 4. Rodar o comando `npm run dev` para inicializar o servidor.
 
 ## Instruções para executar o frontend
 ### É necessária a instalação da extensão Live Server para o funcionamento do frontend
-1. Acessar o diretório sistema-academico-ds2/frontend/js/`index.html`
+1. Acessar o diretório sistema-academico-ds2/frontend/`index.html`
 2. Localizar o index.html
 3. Clicar com o botão direito em cima do arquivo index.html
 4. Selecionar a opção **open with live server**\
