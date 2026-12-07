@@ -157,6 +157,55 @@ collection:
             send: true
             store: true
           rebuildPath: true
+      - url: "{{ _[''].base_url }}/api/alunos"
+        name: RA duplicado
+        meta:
+          id: req_1f56019293424a8e933e1dc572ae7832
+          created: 1796657554724
+          modified: 1796657650103
+          isPrivate: false
+          description: ""
+          sortKey: -1796657554724
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "ra": "2026001",
+                "nome": "João Silva",
+                "email": "joao@email.com",
+                "curso": "Desenvolvimento de Sistemas",
+                "turma": "DS2"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _[''].base_url }}/api/alunos/100"
+        name: aluno inexistente
+        meta:
+          id: req_4ef3762b99fd4cdb877d19bd21ea5925
+          created: 1796657572102
+          modified: 1796657601646
+          isPrivate: false
+          description: ""
+          sortKey: -1796657572102
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
   - name: 03 - Autenticação
     meta:
       id: fld_8f63263ad00b4a96b28b76a264f3d8ee

@@ -1,8 +1,8 @@
 -- Cria o banco de dados caso não exista
 
 CREATE DATABASE IF NOT EXISTS sistema_academico
-    CHRACTER SET utf8mb4
-    COLLATE uft8mb4_unicode_ci;
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
 
 -- Seleciona o banco que será utilizado
 USE sistema_academico;
