@@ -50,8 +50,65 @@ cadastrar(req, res) {
             mensagem: "Aluno cadastrado com sucesso.",
             dados: resultado.aluno
         });
-    } 
-};
+    },
+        // Busca um aluno pelo ID
+    buscarPorId(req, res) {
+        const id = req.params.id;
+        const resultado = AlunoModel.buscarPorId(id);
+
+        if (!resultado.sucesso) {
+            return res.status(resultado.status).json({
+                sucesso: false,
+                mensagem: resultado.mensagem
+            });
+        }
+
+        return res.status(200).json({
+            sucesso: true,
+            dados: resultado.aluno
+        });
+    },
+
+    // Atualiza um aluno
+    atualizar(req, res) {
+        const id = req.params.id;
+        const dados = req.body;
+        const resultado = AlunoModel.atualizar(id, dados);
+
+        if (!resultado.sucesso) {
+            return res.status(resultado.status).json({
+                sucesso: false,
+                mensagem: resultado.mensagem
+            });
+        }
+
+        return res.status(200).json({
+            sucesso: true,
+            mensagem: "Aluno atualizado com sucesso.",
+            dados: resultado.aluno
+        });
+    },
+
+    // Remove um aluno
+    remover(req, res) {
+        const id = req.params.id;
+        const resultado = AlunoModel.remover(id);
+
+        if (!resultado.sucesso) {
+            return res.status(resultado.status).json({
+                sucesso: false,
+                mensagem: resultado.mensagem
+            });
+        }
+
+        return res.status(200).json({
+            sucesso: true,
+            mensagem: "Aluno excluído com sucesso.",
+            dados: resultado.aluno
+        });
+    }
+    }; 
+
 
 // Exporta o controller para que ele seja
 // utilizado pelo arquivo de rotas

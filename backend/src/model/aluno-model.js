@@ -113,6 +113,120 @@ const AlunoModel = {
     },
     // Devolve todos os alunos cadastrados.
 
+    // Busca um aluno pelo ID
+    buscarPorId(id) {
+        const idNumero = Number(id);
+
+        const aluno = alunos.find(
+            aluno => aluno.id === idNumero
+        );
+
+        if (!aluno) {
+            return {
+                sucesso: false,
+                status: 404,
+                mensagem: "Aluno não encontrado."
+            };
+        }
+
+        return {
+            sucesso: true,
+            status: 200,
+            aluno
+        };
+    },
+
+    // Atualiza os dados de um aluno
+    atualizar(id, dados) {
+        const idNumero = Number(id);
+
+        const indice = alunos.findIndex(
+            aluno => aluno.id === idNumero
+        );
+
+        if (indice === -1) {
+            return {
+                sucesso: false,
+                status: 404,
+                mensagem: "Aluno não encontrado."
+            };
+        }
+
+        const ra = AlunoModel.normalizarTexto(dados?.ra);
+        const nome = AlunoModel.normalizarTexto(dados?.nome);
+        const email = AlunoModel.normalizarTexto(dados?.email);
+        const curso = AlunoModel.normalizarTexto(dados?.curso);
+        const turma = AlunoModel.normalizarTexto(dados?.turma);
+
+        if (!ra || !nome || !email || !curso || !turma) {
+            return {
+                sucesso: false,
+                status: 400,
+                mensagem: "Todos os campos são obrigatórios."
+            };
+        }
+
+        if (!AlunoModel.validarEmail(email)) {
+            return {
+                sucesso: false,
+                status: 400,
+                mensagem: "Informe um email válido."
+            };
+        }
+
+        const raDuplicado = alunos.find(
+            aluno => aluno.ra === ra && aluno.id !== idNumero
+        );
+
+        if (raDuplicado) {
+            return {
+                sucesso: false,
+                status: 409,
+                mensagem: "Já existe um aluno com esse RA."
+            };
+        }
+
+        alunos[indice] = {
+            ...alunos[indice],
+            ra,
+            nome,
+            email,
+            curso,
+            turma
+        };
+
+        return {
+            sucesso: true,
+            status: 200,
+            aluno: alunos[indice]
+        };
+    },
+
+    // Remove um aluno pelo ID
+    remover(id) {
+        const idNumero = Number(id);
+
+        const indice = alunos.findIndex(
+            aluno => aluno.id === idNumero
+        );
+
+        if (indice === -1) {
+            return {
+                sucesso: false,
+                status: 404,
+                mensagem: "Aluno não encontrado."
+            };
+        }
+
+        const alunoRemovido = alunos.splice(indice, 1)[0];
+
+        return {
+            sucesso: true,
+            status: 200,
+            aluno: alunoRemovido
+        };
+    },
+
     // ... = cria uma cópia do array
     // portanto:
     // Quem chamar listar() não receberá diretamente o array interno do model, mas sim uma cópia

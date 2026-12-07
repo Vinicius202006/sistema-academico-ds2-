@@ -38,7 +38,7 @@ const AlunoService = {
     
     // Executa uma requisição e trata possíveis 
     // problemas de conexão com o backend
-    async requisitar(opcoes = {}) {
+    async requisitar(caminho = "", opcoes = {}) {
         let resposta;
 
         try{
@@ -47,7 +47,7 @@ const AlunoService = {
             // O segundo argumento contém as opções,
             // como método, cabeçalhos e corpo
             resposta = await fetch(
-                AlunoService.URL_API,
+            `${AlunoService.URL_API}${caminho}`,
                 opcoes
             );
         } catch(erro) {
@@ -65,11 +65,12 @@ const AlunoService = {
     // GET é o metodo padrão do fetch e poderia ser omitida
     // mas será mantida para deixar o codigo explicito
     async listar() {
-        const resultado = await AlunoService.requisitar({
-            method: "GET",
-            // Informa que o cliente espera receber JSON
-            headers: {
-                "Accept": "application/json"
+        const resultado = 
+            await AlunoService.requisitar("", {
+                method: "GET",
+                // Informa que o cliente espera receber JSON
+                headers: {
+                    "Accept": "application/json"
             }
         });
         // A api retorna
@@ -82,9 +83,29 @@ const AlunoService = {
         return resultado.dados;
     },
 
+    // Consulta um aluno pelo ID
+    async buscarPorId(id) {
+        // Prepara o valor para ser usada em url
+        const idSeguro = encodeURIComponent(id);
+
+        const resultado =
+            await AlunoService.requisitar(
+                `/${idSeguro}`,
+            {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+    return resultado.dados;
+},
+
+
     // Envia os dados de um aluno para a API.
     async cadastrar(aluno) {
-        return AlunoService.requisitar({
+        return AlunoService.requisitar("",{
             // POST indica a criação de um recurso.
             method: "POST",
 
@@ -99,5 +120,41 @@ const AlunoService = {
             // JSON.stringify() converte o objeto javascript para texto JSON;
             body: JSON.stringify(aluno)
         });
+    },
+
+    // Atualiza um aluno
+    // PUT /api/alunos/:id
+
+    async atualizar(id, aluno) {
+        const idSeguro = encodeURIComponent(id);
+
+        return AlunoService.requisitar(
+            `/${idSeguro}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Accept": "application/json",
+                    "Content-Type": "application/json"
+                },
+                
+                // Converte os novos dados para json
+                body: JSON.stringify(aluno)
+            }
+        );
+    },
+    // Excluí um aluno
+    // DELETE /api/alunos/:id
+    async remover(id) {
+        const idSeguro = encodeURIComponent(id);
+
+            return AlunoService.requisitar(
+                `/${idSeguro}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
     }
 };

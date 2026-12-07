@@ -31,6 +31,25 @@ router.post(
     AlunoController.cadastrar
 );
 
+
+// Consulta um aluno pelo ID
+router.get(
+    "/:id",
+    AlunoController.buscarPorId
+);
+
+// Atualiza um aluno pelo ID
+router.put(
+    "/:id",
+    AlunoController.atualizar
+);
+
+// Exclui um aluno pelo ID
+router.delete(
+    "/:id",
+    AlunoController.remover
+);
+
 // Exporta o Router para o app.js.
 export default router;
 
